@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopWithMe</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #fff1f7, #f3e8ff, #fdf2f8);
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #8e4585, #c06c9c);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 25px;
+        }
+
+        /* Home */
+        #home {
+            background: linear-gradient(135deg, #f8d9eb, #e8d5ff);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        #home h1 {
+            color: #843b76;
+            font-weight: bold;
+        }
+
+        /* Category */
+        .category-title {
+            background: linear-gradient(90deg, #8e4585, #c06c9c);
+            color: white;
+            border-radius: 10px;
+        }
+
+        .category {
+            cursor: pointer;
+            transition: 0.3s;
+            background-color: #fff;
+        }
+
+        .category:hover {
+            background-color: #d9a7c7;
+            color: white;
+            padding-left: 20px;
+        }
+
+        /* Product cards */
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(160, 80, 130, 0.12);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(160, 80, 130, 0.25);
+        }
+
+        .card img {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card h5 {
+            color: #743a68;
+            font-weight: bold;
+        }
+
+        /* Rating */
+        .rating {
+            color: #ffb703;
+            font-size: 18px;
+        }
+
+        /* Buttons */
+        .cart-btn {
+            background-color: #a85591;
+            border: none;
+            color: white;
+        }
+
+        .cart-btn:hover {
+            background-color: #843b76;
+            color: white;
+        }
+
+        .buy-btn {
+            background-color: #7b4ca0;
+            border: none;
+            color: white;
+        }
+
+        .buy-btn:hover {
+            background-color: #603580;
+            color: white;
+        }
+
+        /* Search */
+        #search {
+            border-radius: 20px;
+        }
+
+        /* About */
+        #about {
+            background-color: #f8d9eb;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        /* Contact */
+        #contact {
+            background-color: #eadcff;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #8e4585, #c06c9c);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#home">ShopWithMe</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+
+            <input type="text" id="search" class="form-control w-auto me-2"
+            placeholder="Search products..." onkeyup="searchProduct()">
+
+            <button class="btn btn-light" onclick="showCart()">
+                🛒 Cart (<span id="count">0</span>)
+            </button>
+
+        </div>
+    </div>
+</nav>
+
+<!-- Home -->
+<div id="home" class="container text-center mt-4">
+    <h1>Welcome to ShopWithMe Fashion Store!</h1>
+    <p>Discover Your Style | Fashion For Everyone</p>
+    <h5>Trendy Dresses at Affordable Prices</h5>
+    <a href="#products" class="btn buy-btn mt-2">Shop Now</a>
+</div>
+
+<!-- Products -->
+<div id="products" class="container-fluid mt-4">
+
+    <div class="row">
+
+        <!-- Categories -->
+        <div class="col-md-3 mb-4">
+
+            <h4 class="category-title p-3">Categories</h4>
+
+            <ul class="list-group">
+                <li class="list-group-item category" onclick="filterProduct('all')">All Products</li>
+                <li class="list-group-item category" onclick="filterProduct('women')">Women Dresses</li>
+                <li class="list-group-item category" onclick="filterProduct('men')">Men Clothing</li>
+                <li class="list-group-item category" onclick="filterProduct('kids')">Kids Wear</li>
+                <li class="list-group-item category" onclick="filterProduct('saree')">Sarees</li>
+                <li class="list-group-item category" onclick="filterProduct('kurti')">Kurtis</li>
+                <li class="list-group-item category" onclick="filterProduct('tops')">Tops</li>
+                <li class="list-group-item category" onclick="filterProduct('jeans')">Jeans</li>
+                <li class="list-group-item category" onclick="filterProduct('western')">Western Wear</li>
+                <li class="list-group-item category" onclick="filterProduct('footwear')">Footwear</li>
+                <li class="list-group-item category" onclick="filterProduct('accessories')">Accessories</li>
+            </ul>
+
+        </div>
+
+        <!-- Products -->
+        <div class="col-md-9">
+
+            <h2 class="text-center mb-4" style="color:#843b76;">
+                Our Fashion Collection
+            </h2>
+
+            <div class="row g-4" id="productList">
+
+                <!-- Product 1 -->
+                <div class="col-md-4 product" data-category="women">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Women Long Dress</h5>
+                            <p>₹1200</p>
+                            <p class="rating">★★★★★ <span class="text-dark">4.5/5</span></p>
+                            <button class="btn cart-btn mb-2" onclick="addCart('Women Long Dress',1200)">Add to Cart</button>
+                            <button class="btn buy-btn mb-2" onclick="buyNow('Women Long Dress',1200)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="col-md-4 product" data-category="men">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Men Casual Shirt</h5>
+                            <p>₹850</p>
+                            <p class="rating">★★★★☆ <span class="text-dark">4.2/5</span></p>
+                            <button class="btn cart-btn mb-2" onclick="addCart('Men Casual Shirt',850)">Add to Cart</button>
+                            <button class="btn buy-btn mb-2" onclick="buyNow('Men Casual Shirt',850)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="col-md-4 product" data-category="kids">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Kids Party Wear</h5>
+                            <p>₹700</p>
+                            <p class="rating">★★★★★ <span class="text-dark">4.7/5</span></p>
+                            <button class="btn cart-btn mb-2" onclick="addCart('Kids Party Wear',700)">Add to Cart</button>
+                            <button class="btn buy-btn mb-2" onclick="buyNow('Kids Party Wear',700)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-md-4 product" data-category="saree">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Traditional Saree</h5>
+                            <p>₹1800</p>
+                            <p class="rating">★★★★★ <span class="text-dark">4.8/5</span></p>
+                            <button class="btn cart-btn mb-2" onclick="addCart('Traditional Saree',1800)">Add to Cart</button>
+                            <button class="btn buy-btn mb-2" onclick="buyNow('Traditional Saree',1800)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="col-md-4 product" data-category="kurti">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1754391851702-e5275cf80e34?auto=format&fit=crop&w=500"
+                onerror="this.src='https://placehold.co/500x500?text=Designer+Kurti'" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Designer Kurti</h5>
+                            <p>₹950</p>
+                            <p class="rating">★★★★☆ <span class="text-dark">4.3/5</span></p>
+                            <button class="btn cart-btn mb-2" onclick="addCart('Designer Kurti',950)">Add to Cart</button>
+                            <button class="btn buy-btn mb-2" onclick="buyNow('Designer Kurti',950)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-md-4 product" data-category="tops">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1566206091558-7f218b696731?w=500" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Women Stylish Top</h5>
+                            <p>₹600</p>
+                            <p class="rating">★★★★☆ <span class="text-dark">4.1/5</span></p>
+                            <button class="btn cart-btn mb-2" onclick="addCart('Women Stylish Top',600)">Add to Cart</button>
+                            <button class="btn buy-btn mb-2" onclick="buyNow('Women Stylish Top',600)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="col-md-4 product" data-category="jeans">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Denim Jeans</h5>
+                            <p>₹1100</p>
+                            <p class="rating">★★★★☆ <span class="text-dark">4.4/5</span></p>
+                            <button class="btn cart-btn mb-2" onclick="addCart('Denim Jeans',1100)">Add to Cart</button>
+                            <button class="btn buy-btn mb-2" onclick="buyNow('Denim Jeans',1100)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="col-md-4 product" data-category="western">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Western Party Dress</h5>
+                            <p>₹1500</p>
+                            <p class="rating">★★★★★ <span class="text-dark">4.6/5</span></p>
+                            <button class="btn cart-btn mb-2" onclick="addCart('Western Party Dress',1500)">Add to Cart</button>
+                            <button class="btn buy-btn mb-2" onclick="buyNow('Western Party Dress',1500)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="col-md-4 product" data-category="footwear">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Women Fashion Heels</h5>
+                            <p>₹900</p>
+                            <p class="rating">★★★★☆ <span class="text-dark">4.2/5</span></p>
+                            <button class="btn cart-btn mb-2" onclick="addCart('Women Fashion Heels',900)">Add to Cart</button>
+                            <button class="btn buy-btn mb-2" onclick="buyNow('Women Fashion Heels',900)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="col-md-4 product" data-category="accessories">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Fashion Accessories</h5>
+                            <p>₹500</p>
+                            <p class="rating">★★★★☆ <span class="text-dark">4.0/5</span></p>
+                            <button class="btn cart-btn mb-2" onclick="addCart('Fashion Accessories',500)">Add to Cart</button>
+                            <button class="btn buy-btn mb-2" onclick="buyNow('Fashion Accessories',500)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About -->
+<div id="about" class="container text-center mt-5">
+    <h2 style="color:#843b76;">About Us</h2>
+    <p>ShopWithMe is an online fashion store. We provide trendy dresses for everyone.</p>
+</div>
+
+<!-- Contact -->
+<div id="contact" class="container text-center mt-5 mb-5">
+    <h2 style="color:#843b76;">Contact Us</h2>
+    <p>Email: shopwithme@gmail.com</p>
+    <p>Phone: 9876543210</p>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal fade" id="cartModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header" style="background-color:#f8d9eb;">
+                <h5>My Shopping Cart</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <hr>
+                <h5 class="text-end">Total: ₹<span id="total">0</span></h5>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Continue Shopping
+                </button>
+
+                <button class="btn buy-btn" onclick="checkout()">
+                    Buy Now
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-white text-center p-3 mt-5">
+    © 2026 ShopWithMe. All Rights Reserved.
+</footer>
+
+<!-- JavaScript -->
+<script>
+
+    let cart = [];
+
+    // Category Filter
+    function filterProduct(category) {
+
+        let products = document.querySelectorAll(".product");
+
+        products.forEach(function(product) {
+
+            if (category == "all" || product.dataset.category == category) {
+                product.style.display = "";
+            }
+            else {
+                product.style.display = "none";
+            }
+
+        });
+
+        document.getElementById("search").value = "";
+    }
+
+    // Search
+    function searchProduct() {
+
+        let search = document.getElementById("search").value.toLowerCase();
+
+        let products = document.querySelectorAll(".product");
+
+        products.forEach(function(product) {
+
+            let name = product.querySelector("h5").innerText.toLowerCase();
+
+            if (name.includes(search)) {
+                product.style.display = "";
+            }
+            else {
+                product.style.display = "none";
+            }
+
+        });
+    }
+
+    // Add to Cart
+    function addCart(name, price) {
+
+        cart.push({name: name, price: price});
+
+        updateCart();
+
+        alert("Product added to cart!");
+    }
+
+    // Update Cart
+    function updateCart() {
+
+        document.getElementById("count").innerText = cart.length;
+
+        let items = document.getElementById("cartItems");
+
+        let total = 0;
+
+        items.innerHTML = "";
+
+        cart.forEach(function(item, index) {
+
+            total = total + item.price;
+
+            items.innerHTML += `
+                <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                    <div>
+                        <h6>${item.name}</h6>
+                        <p>₹${item.price}</p>
+                    </div>
+
+                    <button class="btn btn-danger btn-sm"
+                    onclick="removeCart(${index})">
+                        Remove
+                    </button>
+                </div>
+            `;
+        });
+
+        if (cart.length == 0) {
+            items.innerHTML = "Your cart is empty!";
+        }
+
+        document.getElementById("total").innerText = total;
+    }
+
+    // Remove Product
+    function removeCart(index) {
+
+        cart.splice(index, 1);
+
+        updateCart();
+    }
+
+    // Show Cart
+    function showCart() {
+
+        updateCart();
+
+        let modal = new bootstrap.Modal(document.getElementById("cartModal"));
+
+        modal.show();
+    }
+
+    // Buy Now
+    function buyNow(name, price) {
+
+        let confirmOrder = confirm(
+            "Confirm Your Order?\n\nProduct: " + name +
+            "\nPrice: ₹" + price
+        );
+
+        if (confirmOrder) {
+
+            alert(
+                "Order Placed Successfully!\n\n" +
+                "Product: " + name +
+                "\nPrice: ₹" + price +
+                "\n\nThank you for shopping with ShopWithMe!"
+            );
+
+        }
+    }
+
+    // Cart Checkout
+    function checkout() {
+
+        if (cart.length == 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        let total = 0;
+        let orderDetails = "";
+
+        cart.forEach(function(item) {
+
+            total += item.price;
+
+            orderDetails += item.name + " - ₹" + item.price + "\n";
+
+        });
+
+        let confirmOrder = confirm(
+            "Confirm Your Order?\n\n" +
+            orderDetails +
+            "\nTotal Amount: ₹" + total
+        );
+
+        if (confirmOrder) {
+
+            alert(
+                "Order Placed Successfully!\n\n" +
+                orderDetails +
+                "\nTotal Amount: ₹" + total +
+                "\n\nThank you for shopping with ShopWithMe!"
+            );
+
+            cart = [];
+
+            updateCart();
+
+            bootstrap.Modal.getInstance(
+                document.getElementById("cartModal")
+            ).hide();
+        }
+    }
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
